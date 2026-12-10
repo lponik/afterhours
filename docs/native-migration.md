@@ -1,0 +1,11 @@
+# Native monitoring plugin migration
+
+The web MVP is not a VST3/AU plugin. Treat the future plugin as a monitoring-bus effect; do not print it into the release mix unless explicitly desired.
+
+Portable pieces: deterministic venue data, coordinate conventions, image-source geometry, coherent pressure equations, attenuation/directivity, biquad coefficients, fixed delay taps and graph crossfade rules. Port these to C++ with equivalent numerical tests and compile the same core to WebAssembly if useful. Replace browser scheduling with a parameter queue consumed at block boundaries. Preallocate delay/filter/meter memory and move IR building/loading to a background thread.
+
+Browser-specific pieces: AudioContext source capture/decoding, PannerNode HRTF dataset, ConvolverNode, BiquadFilterNode and AudioParam scheduling. They are adapters, not reusable JUCE nodes. Native implementation needs explicit LR4 IIR filters, fixed/fractional delay lines, multichannel convolution, a licensed/consented HRTF or SOFA loader, an appropriate stereo-linked output protector and denormal handling. Matching browser HRTFs bit-for-bit is not expected.
+
+Suggested route: JUCE + CMake → stereo VST3/AU; measure and report actual latency; host sync for diagnostics where appropriate; retain UI through a WebView only if the host/security/performance tradeoffs are acceptable. Validate 44.1/48/96 kHz, arbitrary block sizes, fast automation, offline bounce, state serialization and suspend/resume. Preserve original stereo dry routing. A native plugin does not require BlackHole because the host provides the audio bus.
+
+Measured-data integration: add metadata for speaker transfer/directivity, channel ordering, sample rate, normalization, measurement coordinates, license and calibration. Resample imported IRs outside the callback and compensate their reference time consistently with analytical propagation; never count an arrival delay or early reflection twice. Allow measured PA IRs to replace generic coloration and measured BRIRs to replace the entire PA+room+HRTF branch for their recorded positions. Interpolation requires phase/time alignment, not an arbitrary EQ blend. A calibrated response should identify its measurement provenance in the UI.

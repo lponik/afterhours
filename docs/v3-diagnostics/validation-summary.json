@@ -1,0 +1,13 @@
+{
+  "unitTestsPassed": 43,
+  "nativeBrowserChecksPassed": 8,
+  "productionBuild": "passed",
+  "visualSourceHashesPreserved": 11,
+  "nativeAssetMaxSampleError": 3.725290298461914e-09,
+  "sourceSuperpositionMaxSampleError": 3.725290298461914e-09,
+  "scipyMatrixMaxSampleError": 1.9740545608999757e-15,
+  "headphoneProfiles": "omitted at user request",
+  "realTimeHardwareCPUAndLatency": "not measured",
+  "perceptualAccuracy": "manual listening required",
+  "playwright": "Chrome launch SIGABRT, no application assertions executed"
+}

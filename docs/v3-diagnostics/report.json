@@ -1,0 +1,279 @@
+{
+  "kind": "model and digital-chain diagnostics; not physical venue measurements",
+  "sampleRate": 48000,
+  "calibration": {
+    "referencePosition": "center",
+    "signal": "independent stereo pink spectrum, 30\u201316000 Hz, unity dry reference",
+    "uncalibratedPinkPower": 0.013185181603546864,
+    "gain": 8.708772429637444,
+    "gainDb": 18.799138841583627,
+    "headroomDb": -6
+  },
+  "nativeChecks": {
+    "created": "2026-12-10T22:22:32.188Z",
+    "engine": "native Web Audio offline",
+    "notes": "Offline timing is not real-time CPU or device round-trip latency",
+    "routing44100": {
+      "error": 1.1920928966180355e-08,
+      "extraOfflineSamples": 0,
+      "renderWallMs": 14.100000381469727
+    },
+    "routing48000": {
+      "error": 1.1920928966180355e-08,
+      "extraOfflineSamples": 0,
+      "renderWallMs": 3.9000000953674316
+    },
+    "routing96000": {
+      "error": 1.1920928966180355e-08,
+      "extraOfflineSamples": 0,
+      "renderWallMs": 0.5999999046325684
+    },
+    "matrix": {
+      "maxError": 8.199631650745998e-10,
+      "renderWallMs": 180.09999990463257
+    },
+    "transition": {
+      "samplePeak": 0.07949598878622055,
+      "maxSampleStep": 0.0005876175127923489
+    },
+    "sampleRate": 48000,
+    "legacyRenderWallMs": 1058.8999996185303,
+    "scipyAssetVsNativeMaxSampleError": 3.725290298461914e-09
+  },
+  "positions": [
+    {
+      "position": "front",
+      "pinkRelativeDb": 2.614314978345905,
+      "directToReflectedEnergyDb": 12.460640751228077,
+      "paths": 42,
+      "generationMs": 2385.3410000000003,
+      "assetBytes": 806416
+    },
+    {
+      "position": "left-stack",
+      "pinkRelativeDb": 4.5420703141450485,
+      "directToReflectedEnergyDb": 20.141911286657074,
+      "paths": 43,
+      "generationMs": 2048.591792000003,
+      "assetBytes": 806416
+    },
+    {
+      "position": "right-stack",
+      "pinkRelativeDb": 4.541517949919455,
+      "directToReflectedEnergyDb": 20.179722813690503,
+      "paths": 43,
+      "generationMs": 2239.6540419999983,
+      "assetBytes": 806416
+    },
+    {
+      "position": "center",
+      "pinkRelativeDb": 2.8325557110269746e-09,
+      "directToReflectedEnergyDb": 8.555080201261244,
+      "paths": 38,
+      "generationMs": 2838.849792000001,
+      "assetBytes": 806416
+    },
+    {
+      "position": "left-wall",
+      "pinkRelativeDb": -2.7481855621157965,
+      "directToReflectedEnergyDb": 6.5830289462865945,
+      "paths": 39,
+      "generationMs": 4015.2789579999953,
+      "assetBytes": 806416
+    },
+    {
+      "position": "right-wall",
+      "pinkRelativeDb": -2.7512864016342444,
+      "directToReflectedEnergyDb": 6.636876234711214,
+      "paths": 39,
+      "generationMs": 5191.744665999999,
+      "assetBytes": 806416
+    },
+    {
+      "position": "rear",
+      "pinkRelativeDb": -3.741337966462266,
+      "directToReflectedEnergyDb": 6.5915071460467045,
+      "paths": 38,
+      "generationMs": 2821.532250000004,
+      "assetBytes": 806416
+    },
+    {
+      "position": "booth",
+      "pinkRelativeDb": 1.3988732655060432,
+      "directToReflectedEnergyDb": 6.253468550990517,
+      "paths": 44,
+      "generationMs": 3212.7323749999996,
+      "assetBytes": 806416
+    }
+  ],
+  "decay": [
+    {
+      "bandHz": 63,
+      "modelTailT20ExtrapolatedT60Seconds": 0.29364859078208766
+    },
+    {
+      "bandHz": 125,
+      "modelTailT20ExtrapolatedT60Seconds": 0.36930283225016497
+    },
+    {
+      "bandHz": 250,
+      "modelTailT20ExtrapolatedT60Seconds": 0.3505070668835093
+    },
+    {
+      "bandHz": 500,
+      "modelTailT20ExtrapolatedT60Seconds": 0.3175272973373408
+    },
+    {
+      "bandHz": 1000,
+      "modelTailT20ExtrapolatedT60Seconds": 0.30488690960026754
+    },
+    {
+      "bandHz": 2000,
+      "modelTailT20ExtrapolatedT60Seconds": 0.2928545343146852
+    },
+    {
+      "bandHz": 4000,
+      "modelTailT20ExtrapolatedT60Seconds": 0.30725805717338606
+    },
+    {
+      "bandHz": 8000,
+      "modelTailT20ExtrapolatedT60Seconds": 0.29725879983168757
+    }
+  ],
+  "listeningConditions": {
+    "dry": {
+      "referenceGain": 1,
+      "referenceGainDb": 0.0,
+      "groove": {
+        "samplePeak": 0.1958734969316688,
+        "rms": 0.03116369987121086,
+        "fourTimesOversampledPeakEstimate": 0.19599818316169776,
+        "offlineConvolutionMs": 1287.2999999672174
+      },
+      "pink": {
+        "samplePeak": 0.2922819908698488,
+        "rms": 0.060173833486629406,
+        "fourTimesOversampledPeakEstimate": 0.29246804738141263,
+        "offlineConvolutionMs": 586.6499589756131
+      },
+      "sweep": {
+        "samplePeak": 0.06014246803507321,
+        "rms": 0.04117667754895632,
+        "fourTimesOversampledPeakEstimate": 0.06141373951133969,
+        "offlineConvolutionMs": 1375.6882078014314
+      }
+    },
+    "v3-direct": {
+      "referenceGain": 10.016321856378008,
+      "referenceGainDb": 20.01416542715759,
+      "groove": {
+        "samplePeak": 0.266360029586222,
+        "rms": 0.043001905257674854,
+        "fourTimesOversampledPeakEstimate": 0.2665295850821914,
+        "offlineConvolutionMs": 2730.4626661352813
+      },
+      "pink": {
+        "samplePeak": 0.2683130175065376,
+        "rms": 0.05100770250412182,
+        "fourTimesOversampledPeakEstimate": 0.26848381620643647,
+        "offlineConvolutionMs": 2656.9538339972496
+      },
+      "sweep": {
+        "samplePeak": 0.10152517932395111,
+        "rms": 0.03877844482691596,
+        "fourTimesOversampledPeakEstimate": 0.10158980670877456,
+        "offlineConvolutionMs": 5225.024417042732
+      }
+    },
+    "v3-direct-early": {
+      "referenceGain": 8.724617478439054,
+      "referenceGainDb": 18.814927897392476,
+      "groove": {
+        "samplePeak": 0.2273313918169849,
+        "rms": 0.04952155642315448,
+        "fourTimesOversampledPeakEstimate": 0.22863293498608733,
+        "offlineConvolutionMs": 732.4702921323478
+      },
+      "pink": {
+        "samplePeak": 0.2620655450978202,
+        "rms": 0.050446830586490736,
+        "fourTimesOversampledPeakEstimate": 0.2623624222737774,
+        "offlineConvolutionMs": 621.416833717376
+      },
+      "sweep": {
+        "samplePeak": 0.1310382156794827,
+        "rms": 0.03874795664150816,
+        "fourTimesOversampledPeakEstimate": 0.13112163003292376,
+        "offlineConvolutionMs": 928.9130000397563
+      }
+    },
+    "v3-full": {
+      "referenceGain": 8.708772426797426,
+      "referenceGainDb": 18.79913883875107,
+      "groove": {
+        "samplePeak": 0.22724572949430943,
+        "rms": 0.04945899447689864,
+        "fourTimesOversampledPeakEstimate": 0.22804279721820556,
+        "offlineConvolutionMs": 922.159165609628
+      },
+      "pink": {
+        "samplePeak": 0.2645149416976545,
+        "rms": 0.050441119969994605,
+        "fourTimesOversampledPeakEstimate": 0.26468332267508765,
+        "offlineConvolutionMs": 1116.3059999234974
+      },
+      "sweep": {
+        "samplePeak": 0.1304509148141733,
+        "rms": 0.03874904925066435,
+        "fourTimesOversampledPeakEstimate": 0.1305339553123867,
+        "offlineConvolutionMs": 1113.6224996298552
+      }
+    },
+    "v2-legacy": {
+      "referenceGain": 7.717308121880968,
+      "referenceGainDb": 17.74931680546883,
+      "groove": {
+        "samplePeak": 0.22814799245014622,
+        "rms": 0.042937000653570985,
+        "fourTimesOversampledPeakEstimate": 0.22865935733485862,
+        "offlineConvolutionMs": 1740.442916750908
+      },
+      "pink": {
+        "samplePeak": 0.2426462392071813,
+        "rms": 0.04985660356317302,
+        "fourTimesOversampledPeakEstimate": 0.24414479045233436,
+        "offlineConvolutionMs": 1469.6323750540614
+      },
+      "sweep": {
+        "samplePeak": 0.19313253548918055,
+        "rms": 0.039034966248473406,
+        "fourTimesOversampledPeakEstimate": 0.19325547691884462,
+        "offlineConvolutionMs": 606.3784579746425
+      }
+    }
+  },
+  "programRmsMatch": {
+    "dry": {
+      "gainDb": 0.0,
+      "activeProgramRms": 0.03116369987121086
+    },
+    "v3-direct": {
+      "gainDb": -3.326656842018441,
+      "activeProgramRms": 0.03116369987121086
+    },
+    "v3-direct-early": {
+      "gainDb": -4.551083491286868,
+      "activeProgramRms": 0.03116369987121086
+    },
+    "v3-full": {
+      "gainDb": -4.540094857995161,
+      "activeProgramRms": 0.03116369987121086
+    },
+    "v2-legacy": {
+      "gainDb": -3.311316868425362,
+      "activeProgramRms": 0.03116369987121086
+    }
+  },
+  "scipyMatrixDirectVsFFTMaxError": 1.9740545608999757e-15,
+  "individualSourceDirectSumMaxError": 3.725290298461914e-09
+}

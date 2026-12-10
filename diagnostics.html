@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Afterhours · browser DSP validation</title
+  ><style>
+    body {
+      background: #121813;
+      color: #c4e6b1;
+      font: 15px monospace;
+      padding: 30px;
+      max-width: 1000px;
+    }
+    button,
+    a {
+      font: inherit;
+      padding: 12px;
+      color: #c4e6b1;
+      background: #233021;
+      border: 1px solid #64745c;
+    }
+    li {
+      line-height: 1.8;
+      margin: 10px 0;
+    }
+    .fail {
+      color: #e5a687;
+    }
+  </style>
+  <h1>Browser DSP validation</h1>
+  <p>Offline renders only. No microphone access, no audio to speakers.</p>
+  <button id="run">Run real audio tests</button>
+  <a href="/">Return to venue</a>
+  <ol id="results"></ol>
+  <p id="summary">Not run</p>
+  <script type="module" src="/src/audio/diagnostics.ts"></script>
+</html>

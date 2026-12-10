@@ -1,0 +1,22 @@
+{
+  "sources": 8,
+  "wallMs": [
+    1234,
+    1148,
+    944,
+    778,
+    1522,
+    1129,
+    690,
+    811
+  ],
+  "memoryBytes": {
+    "rss": 206897152,
+    "heapTotal": 32800768,
+    "heapUsed": 18149352,
+    "external": 15905980,
+    "arrayBuffers": 12962495
+  }
+}
+        8.86 real         8.26 user         0.31 sys
+time: sysctl kern.clockrate: Operation not permitted

@@ -1,0 +1,331 @@
+{
+  "id": "palma-v3-1",
+  "modelVersion": 3,
+  "source": "assumed venue and PA; measured MIT KEMAR HRTF",
+  "coordinates": "meters; +x right, +y up, -z front",
+  "geometry": {
+    "width": 18,
+    "depth": 28,
+    "height": 6,
+    "wallHeight": 4,
+    "openRoof": true,
+    "openRear": true
+  },
+  "pa": {
+    "name": "Generic 90 × 60 professional point-source system",
+    "horizontalCoverage": 90,
+    "verticalCoverage": 60,
+    "subsonicHz": 25,
+    "highRollOffHz": 18000,
+    "crossoverHz": 90,
+    "polarity": 1,
+    "driverAlignmentSeconds": 0,
+    "description": "Manufacturer-informed bandwidth/coverage class; no measured manufacturer transfer functions"
+  },
+  "tail": {
+    "duration": 1.05,
+    "startSeconds": 0.085,
+    "energyPerInput": 0.000025,
+    "seed": 1977
+  },
+  "boundaries": [
+    {
+      "axis": 0,
+      "value": -9,
+      "material": "concrete"
+    },
+    {
+      "axis": 0,
+      "value": 9,
+      "material": "brick"
+    },
+    {
+      "axis": 1,
+      "value": 0,
+      "material": "concrete"
+    },
+    {
+      "axis": 2,
+      "value": -14,
+      "material": "wood"
+    }
+  ],
+  "speakers": [
+    {
+      "id": "main-l",
+      "position": [
+        -5,
+        3,
+        -10
+      ],
+      "orientation": [
+        0,
+        0,
+        1
+      ],
+      "type": "main",
+      "channel": 0,
+      "gain": 1,
+      "polarity": 1,
+      "delay": 0,
+      "enabled": true
+    },
+    {
+      "id": "main-r",
+      "position": [
+        5,
+        3,
+        -10
+      ],
+      "orientation": [
+        0,
+        0,
+        1
+      ],
+      "type": "main",
+      "channel": 1,
+      "gain": 1,
+      "polarity": 1,
+      "delay": 0,
+      "enabled": true
+    },
+    {
+      "id": "sub-0",
+      "position": [
+        -3,
+        0.6,
+        -10
+      ],
+      "orientation": [
+        0,
+        0,
+        1
+      ],
+      "type": "sub",
+      "channel": 2,
+      "gain": 0.5,
+      "polarity": 1,
+      "delay": 0,
+      "enabled": true
+    },
+    {
+      "id": "sub-1",
+      "position": [
+        -1,
+        0.6,
+        -10
+      ],
+      "orientation": [
+        0,
+        0,
+        1
+      ],
+      "type": "sub",
+      "channel": 2,
+      "gain": 0.5,
+      "polarity": 1,
+      "delay": 0,
+      "enabled": true
+    },
+    {
+      "id": "sub-2",
+      "position": [
+        1,
+        0.6,
+        -10
+      ],
+      "orientation": [
+        0,
+        0,
+        1
+      ],
+      "type": "sub",
+      "channel": 2,
+      "gain": 0.5,
+      "polarity": 1,
+      "delay": 0,
+      "enabled": true
+    },
+    {
+      "id": "sub-3",
+      "position": [
+        3,
+        0.6,
+        -10
+      ],
+      "orientation": [
+        0,
+        0,
+        1
+      ],
+      "type": "sub",
+      "channel": 2,
+      "gain": 0.5,
+      "polarity": 1,
+      "delay": 0,
+      "enabled": true
+    },
+    {
+      "id": "fill-l",
+      "position": [
+        -7,
+        3,
+        8
+      ],
+      "orientation": [
+        0,
+        0,
+        -1
+      ],
+      "type": "fill",
+      "channel": 0,
+      "gain": 0.22,
+      "polarity": 1,
+      "delay": 0.025,
+      "enabled": false
+    },
+    {
+      "id": "fill-r",
+      "position": [
+        7,
+        3,
+        8
+      ],
+      "orientation": [
+        0,
+        0,
+        -1
+      ],
+      "type": "fill",
+      "channel": 1,
+      "gain": 0.22,
+      "polarity": 1,
+      "delay": 0.025,
+      "enabled": false
+    }
+  ],
+  "positions": [
+    {
+      "id": "front",
+      "name": "Front center",
+      "point": [
+        0,
+        1.65,
+        -5
+      ],
+      "description": "In the pressure zone. Direct, physical, immediate."
+    },
+    {
+      "id": "left-stack",
+      "name": "Left stack",
+      "point": [
+        -5,
+        1.65,
+        -7
+      ],
+      "description": "Close to the left main. Strong channel dominance."
+    },
+    {
+      "id": "right-stack",
+      "name": "Right stack",
+      "point": [
+        5,
+        1.65,
+        -7
+      ],
+      "description": "Close to the right main. Hear the stereo perspective shift."
+    },
+    {
+      "id": "center",
+      "name": "Dance floor",
+      "point": [
+        0,
+        1.65,
+        1
+      ],
+      "description": "The reference position. A balanced view of the system."
+    },
+    {
+      "id": "left-wall",
+      "name": "Left wall",
+      "point": [
+        -7.5,
+        1.65,
+        2
+      ],
+      "description": "Boundary reinforcement meets off-axis high frequencies."
+    },
+    {
+      "id": "right-wall",
+      "name": "Right wall",
+      "point": [
+        7.5,
+        1.65,
+        2
+      ],
+      "description": "Brick reflections and asymmetric source arrival."
+    },
+    {
+      "id": "rear",
+      "name": "Rear floor",
+      "point": [
+        0,
+        1.65,
+        11
+      ],
+      "description": "Less direct energy, more room. Open air behind you."
+    },
+    {
+      "id": "booth",
+      "name": "DJ booth",
+      "point": [
+        0,
+        1.65,
+        -12
+      ],
+      "description": "Behind the main stacks. A very different balance."
+    }
+  ],
+  "materials": {
+    "concrete": [
+      0.02,
+      0.04,
+      0.07
+    ],
+    "brick": [
+      0.03,
+      0.05,
+      0.1
+    ],
+    "glass": [
+      0.1,
+      0.04,
+      0.03
+    ],
+    "metal": [
+      0.02,
+      0.03,
+      0.04
+    ],
+    "wood": [
+      0.15,
+      0.1,
+      0.08
+    ],
+    "fabric": [
+      0.08,
+      0.4,
+      0.7
+    ],
+    "crowd": [
+      0.12,
+      0.45,
+      0.7
+    ],
+    "open": [
+      1,
+      1,
+      1
+    ]
+  }
+}

@@ -1,0 +1,732 @@
+{
+  "sampleRate": 48000,
+  "component": "direct",
+  "order": [
+    "LL",
+    "LR",
+    "RL",
+    "RR"
+  ],
+  "sources": [
+    {
+      "speaker": {
+        "id": "main-l",
+        "position": [
+          -5,
+          3,
+          -10
+        ],
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "type": "main",
+        "channel": 0,
+        "gain": 1,
+        "polarity": 1,
+        "delay": 0,
+        "enabled": true
+      },
+      "file": "main-l-48000.bin",
+      "metadata": {
+        "version": 3,
+        "position": [
+          0,
+          1.65,
+          1
+        ],
+        "yaw": 0,
+        "component": "direct",
+        "kind": "hybrid: simulated PA/venue + measured HRTF",
+        "hrtf": "MIT KEMAR normal pinna · common diffuse-field reference",
+        "paths": 5,
+        "duration": 1.05,
+        "directEnergy": 0.006035230401614393,
+        "earlyEnergy": 0.0008154725191084624,
+        "lateEnergy": 0.00005000000001467649,
+        "decaySeconds": [
+          0.341004389522127,
+          0.302543632293373,
+          0.2705044184553055
+        ],
+        "generationMs": 1223.149292,
+        "arrivals": [
+          {
+            "speaker": "main-l",
+            "direct": true,
+            "seconds": 0.03544672789181604,
+            "hrtfIndex": 337,
+            "surfaces": []
+          },
+          {
+            "speaker": "main-l",
+            "direct": false,
+            "seconds": 0.049804119534127674,
+            "hrtfIndex": 270,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "main-l",
+            "direct": false,
+            "seconds": 0.07443386214219136,
+            "hrtfIndex": 319,
+            "surfaces": [
+              "brick"
+            ]
+          },
+          {
+            "speaker": "main-l",
+            "direct": false,
+            "seconds": 0.037746095709785245,
+            "hrtfIndex": 121,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "main-l",
+            "direct": false,
+            "seconds": 0.0574146049258534,
+            "hrtfIndex": 263,
+            "surfaces": [
+              "wood"
+            ]
+          }
+        ]
+      },
+      "wallMs": 1234.3008330000002
+    },
+    {
+      "speaker": {
+        "id": "main-r",
+        "position": [
+          5,
+          3,
+          -10
+        ],
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "type": "main",
+        "channel": 1,
+        "gain": 1,
+        "polarity": 1,
+        "delay": 0,
+        "enabled": true
+      },
+      "file": "main-r-48000.bin",
+      "metadata": {
+        "version": 3,
+        "position": [
+          0,
+          1.65,
+          1
+        ],
+        "yaw": 0,
+        "component": "direct",
+        "kind": "hybrid: simulated PA/venue + measured HRTF",
+        "hrtf": "MIT KEMAR normal pinna · common diffuse-field reference",
+        "paths": 5,
+        "duration": 1.05,
+        "directEnergy": 0.006035230401614393,
+        "earlyEnergy": 0.0008121424944283616,
+        "lateEnergy": 0.00005000000001467649,
+        "decaySeconds": [
+          0.341004389522127,
+          0.302543632293373,
+          0.2705044184553055
+        ],
+        "generationMs": 1146.5051670000003,
+        "arrivals": [
+          {
+            "speaker": "main-r",
+            "direct": true,
+            "seconds": 0.03544672789181604,
+            "hrtfIndex": 399,
+            "surfaces": []
+          },
+          {
+            "speaker": "main-r",
+            "direct": false,
+            "seconds": 0.07443386214219136,
+            "hrtfIndex": 273,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "main-r",
+            "direct": false,
+            "seconds": 0.049804119534127674,
+            "hrtfIndex": 322,
+            "surfaces": [
+              "brick"
+            ]
+          },
+          {
+            "speaker": "main-r",
+            "direct": false,
+            "seconds": 0.037746095709785245,
+            "hrtfIndex": 183,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "main-r",
+            "direct": false,
+            "seconds": 0.0574146049258534,
+            "hrtfIndex": 329,
+            "surfaces": [
+              "wood"
+            ]
+          }
+        ]
+      },
+      "wallMs": 1147.894916
+    },
+    {
+      "speaker": {
+        "id": "sub-0",
+        "position": [
+          -3,
+          0.6,
+          -10
+        ],
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "type": "sub",
+        "channel": 2,
+        "gain": 0.5,
+        "polarity": 1,
+        "delay": 0,
+        "enabled": true
+      },
+      "file": "sub-0-48000.bin",
+      "metadata": {
+        "version": 3,
+        "position": [
+          0,
+          1.65,
+          1
+        ],
+        "yaw": 0,
+        "component": "direct",
+        "kind": "hybrid: simulated PA/venue + measured HRTF",
+        "hrtf": "MIT KEMAR normal pinna · common diffuse-field reference",
+        "paths": 7,
+        "duration": 1.05,
+        "directEnergy": 0.0000028522690339809323,
+        "earlyEnergy": 0.0000016450212488391923,
+        "lateEnergy": 0.00005000000001467649,
+        "decaySeconds": [
+          0.341004389522127,
+          0.302543632293373,
+          0.2705044184553055
+        ],
+        "generationMs": 942.9367500000003,
+        "arrivals": [
+          {
+            "speaker": "sub-0",
+            "direct": true,
+            "seconds": 0.03596399232189209,
+            "hrtfIndex": 191,
+            "surfaces": []
+          },
+          {
+            "speaker": "sub-0",
+            "direct": false,
+            "seconds": 0.056898939993048576,
+            "hrtfIndex": 271,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-0",
+            "direct": false,
+            "seconds": 0.0717651027215646,
+            "hrtfIndex": 320,
+            "surfaces": [
+              "brick"
+            ]
+          },
+          {
+            "speaker": "sub-0",
+            "direct": false,
+            "seconds": 0.03646439844191967,
+            "hrtfIndex": 191,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-0",
+            "direct": false,
+            "seconds": 0.05874539426920666,
+            "hrtfIndex": 262,
+            "surfaces": [
+              "wood"
+            ]
+          },
+          {
+            "speaker": "sub-0",
+            "direct": false,
+            "seconds": 0.05720790463253854,
+            "hrtfIndex": 199,
+            "surfaces": [
+              "concrete",
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-0",
+            "direct": false,
+            "seconds": 0.07200794025209653,
+            "hrtfIndex": 248,
+            "surfaces": [
+              "concrete",
+              "brick"
+            ]
+          }
+        ]
+      },
+      "wallMs": 943.9820840000002
+    },
+    {
+      "speaker": {
+        "id": "sub-1",
+        "position": [
+          -1,
+          0.6,
+          -10
+        ],
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "type": "sub",
+        "channel": 2,
+        "gain": 0.5,
+        "polarity": 1,
+        "delay": 0,
+        "enabled": true
+      },
+      "file": "sub-1-48000.bin",
+      "metadata": {
+        "version": 3,
+        "position": [
+          0,
+          1.65,
+          1
+        ],
+        "yaw": 0,
+        "component": "direct",
+        "kind": "hybrid: simulated PA/venue + measured HRTF",
+        "hrtf": "MIT KEMAR normal pinna · common diffuse-field reference",
+        "paths": 7,
+        "duration": 1.05,
+        "directEnergy": 0.000003163708049788688,
+        "earlyEnergy": 0.0000011519032717830693,
+        "lateEnergy": 0.00005000000001467649,
+        "decaySeconds": [
+          0.341004389522127,
+          0.302543632293373,
+          0.2705044184553055
+        ],
+        "generationMs": 777.236375,
+        "arrivals": [
+          {
+            "speaker": "sub-1",
+            "direct": true,
+            "seconds": 0.03492946346173999,
+            "hrtfIndex": 189,
+            "surfaces": []
+          },
+          {
+            "speaker": "sub-1",
+            "direct": false,
+            "seconds": 0.06169478751486631,
+            "hrtfIndex": 271,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-1",
+            "direct": false,
+            "seconds": 0.06666251362765074,
+            "hrtfIndex": 320,
+            "surfaces": [
+              "brick"
+            ]
+          },
+          {
+            "speaker": "sub-1",
+            "direct": false,
+            "seconds": 0.0354456259008877,
+            "hrtfIndex": 189,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-1",
+            "direct": false,
+            "seconds": 0.0581367288256439,
+            "hrtfIndex": 261,
+            "surfaces": [
+              "wood"
+            ]
+          },
+          {
+            "speaker": "sub-1",
+            "direct": false,
+            "seconds": 0.0619788107821817,
+            "hrtfIndex": 199,
+            "surfaces": [
+              "concrete",
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-1",
+            "direct": false,
+            "seconds": 0.066924611907762,
+            "hrtfIndex": 248,
+            "surfaces": [
+              "concrete",
+              "brick"
+            ]
+          }
+        ]
+      },
+      "wallMs": 778.4996249999999
+    },
+    {
+      "speaker": {
+        "id": "sub-2",
+        "position": [
+          1,
+          0.6,
+          -10
+        ],
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "type": "sub",
+        "channel": 2,
+        "gain": 0.5,
+        "polarity": 1,
+        "delay": 0,
+        "enabled": true
+      },
+      "file": "sub-2-48000.bin",
+      "metadata": {
+        "version": 3,
+        "position": [
+          0,
+          1.65,
+          1
+        ],
+        "yaw": 0,
+        "component": "direct",
+        "kind": "hybrid: simulated PA/venue + measured HRTF",
+        "hrtf": "MIT KEMAR normal pinna · common diffuse-field reference",
+        "paths": 7,
+        "duration": 1.05,
+        "directEnergy": 0.0000031637080497886882,
+        "earlyEnergy": 0.0000011500872148801708,
+        "lateEnergy": 0.00005000000001467649,
+        "decaySeconds": [
+          0.341004389522127,
+          0.302543632293373,
+          0.2705044184553055
+        ],
+        "generationMs": 1515.0726249999998,
+        "arrivals": [
+          {
+            "speaker": "sub-2",
+            "direct": true,
+            "seconds": 0.03492946346173999,
+            "hrtfIndex": 259,
+            "surfaces": []
+          },
+          {
+            "speaker": "sub-2",
+            "direct": false,
+            "seconds": 0.06666251362765074,
+            "hrtfIndex": 272,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-2",
+            "direct": false,
+            "seconds": 0.06169478751486631,
+            "hrtfIndex": 321,
+            "surfaces": [
+              "brick"
+            ]
+          },
+          {
+            "speaker": "sub-2",
+            "direct": false,
+            "seconds": 0.0354456259008877,
+            "hrtfIndex": 259,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-2",
+            "direct": false,
+            "seconds": 0.0581367288256439,
+            "hrtfIndex": 331,
+            "surfaces": [
+              "wood"
+            ]
+          },
+          {
+            "speaker": "sub-2",
+            "direct": false,
+            "seconds": 0.066924611907762,
+            "hrtfIndex": 200,
+            "surfaces": [
+              "concrete",
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-2",
+            "direct": false,
+            "seconds": 0.0619788107821817,
+            "hrtfIndex": 249,
+            "surfaces": [
+              "concrete",
+              "brick"
+            ]
+          }
+        ]
+      },
+      "wallMs": 1521.6774169999999
+    },
+    {
+      "speaker": {
+        "id": "sub-3",
+        "position": [
+          3,
+          0.6,
+          -10
+        ],
+        "orientation": [
+          0,
+          0,
+          1
+        ],
+        "type": "sub",
+        "channel": 2,
+        "gain": 0.5,
+        "polarity": 1,
+        "delay": 0,
+        "enabled": true
+      },
+      "file": "sub-3-48000.bin",
+      "metadata": {
+        "version": 3,
+        "position": [
+          0,
+          1.65,
+          1
+        ],
+        "yaw": 0,
+        "component": "direct",
+        "kind": "hybrid: simulated PA/venue + measured HRTF",
+        "hrtf": "MIT KEMAR normal pinna · common diffuse-field reference",
+        "paths": 7,
+        "duration": 1.05,
+        "directEnergy": 0.0000028522690339809323,
+        "earlyEnergy": 0.0000016412030235263743,
+        "lateEnergy": 0.00005000000001467649,
+        "decaySeconds": [
+          0.341004389522127,
+          0.302543632293373,
+          0.2705044184553055
+        ],
+        "generationMs": 1127.3447499999993,
+        "arrivals": [
+          {
+            "speaker": "sub-3",
+            "direct": true,
+            "seconds": 0.03596399232189209,
+            "hrtfIndex": 257,
+            "surfaces": []
+          },
+          {
+            "speaker": "sub-3",
+            "direct": false,
+            "seconds": 0.0717651027215646,
+            "hrtfIndex": 272,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-3",
+            "direct": false,
+            "seconds": 0.056898939993048576,
+            "hrtfIndex": 321,
+            "surfaces": [
+              "brick"
+            ]
+          },
+          {
+            "speaker": "sub-3",
+            "direct": false,
+            "seconds": 0.03646439844191967,
+            "hrtfIndex": 257,
+            "surfaces": [
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-3",
+            "direct": false,
+            "seconds": 0.05874539426920666,
+            "hrtfIndex": 330,
+            "surfaces": [
+              "wood"
+            ]
+          },
+          {
+            "speaker": "sub-3",
+            "direct": false,
+            "seconds": 0.07200794025209653,
+            "hrtfIndex": 200,
+            "surfaces": [
+              "concrete",
+              "concrete"
+            ]
+          },
+          {
+            "speaker": "sub-3",
+            "direct": false,
+            "seconds": 0.05720790463253854,
+            "hrtfIndex": 249,
+            "surfaces": [
+              "concrete",
+              "brick"
+            ]
+          }
+        ]
+      },
+      "wallMs": 1128.5753750000003
+    },
+    {
+      "speaker": {
+        "id": "fill-l",
+        "position": [
+          -7,
+          3,
+          8
+        ],
+        "orientation": [
+          0,
+          0,
+          -1
+        ],
+        "type": "fill",
+        "channel": 0,
+        "gain": 0.22,
+        "polarity": 1,
+        "delay": 0.025,
+        "enabled": false
+      },
+      "file": "fill-l-48000.bin",
+      "metadata": {
+        "version": 3,
+        "position": [
+          0,
+          1.65,
+          1
+        ],
+        "yaw": 0,
+        "component": "direct",
+        "kind": "hybrid: simulated PA/venue + measured HRTF",
+        "hrtf": "MIT KEMAR normal pinna · common diffuse-field reference",
+        "paths": 0,
+        "duration": 1.05,
+        "directEnergy": 0,
+        "earlyEnergy": 0,
+        "lateEnergy": 0.00005000000001467649,
+        "decaySeconds": [
+          0.341004389522127,
+          0.302543632293373,
+          0.2705044184553055
+        ],
+        "generationMs": 689.0362079999995,
+        "arrivals": []
+      },
+      "wallMs": 690.4295420000008
+    },
+    {
+      "speaker": {
+        "id": "fill-r",
+        "position": [
+          7,
+          3,
+          8
+        ],
+        "orientation": [
+          0,
+          0,
+          -1
+        ],
+        "type": "fill",
+        "channel": 1,
+        "gain": 0.22,
+        "polarity": 1,
+        "delay": 0.025,
+        "enabled": false
+      },
+      "file": "fill-r-48000.bin",
+      "metadata": {
+        "version": 3,
+        "position": [
+          0,
+          1.65,
+          1
+        ],
+        "yaw": 0,
+        "component": "direct",
+        "kind": "hybrid: simulated PA/venue + measured HRTF",
+        "hrtf": "MIT KEMAR normal pinna · common diffuse-field reference",
+        "paths": 0,
+        "duration": 1.05,
+        "directEnergy": 0,
+        "earlyEnergy": 0,
+        "lateEnergy": 0.00005000000001467649,
+        "decaySeconds": [
+          0.341004389522127,
+          0.302543632293373,
+          0.2705044184553055
+        ],
+        "generationMs": 809.8511250000001,
+        "arrivals": []
+      },
+      "wallMs": 810.9872500000001
+    }
+  ]
+}

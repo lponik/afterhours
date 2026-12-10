@@ -1,0 +1,6 @@
+This HRTF data is provided without any usage restrictions. It is requested that you cite Gardner and Martin (1995) when using this data for research or commercial applications.
+
+Gardner, W. G., and Martin, K. D. (1995). "HRTF measurements of a KEMAR," J Acoust Soc Am 97, 3907-3908.
+
+Converted by Piotr Majdak (piotr@majdak.com) and Michael Mihocic, Acoustics Research Institute, OeAW
+Source: https://sofacoustics.org/data/database/mit/mit_kemar_normal_pinna.sofa

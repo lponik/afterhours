@@ -1,0 +1,38 @@
+{
+  "id": "mit-kemar-normal-pinna",
+  "kind": "measured HRTF / simulated venue",
+  "subject": "KEMAR normal pinna, MIT 1994 measurements",
+  "source": "https://sofacoustics.org/data/database/mit/mit_kemar_normal_pinna.sofa",
+  "sourceSha256": "e7035994f5fd754058424c061380ee92b1d5ed58fccef2887a4266916616acdf",
+  "license": "This HRTF data is provided without any usage restrictions. It is requested that you cite Gardner and Martin (1995) when using this data for research or commercial applications.",
+  "citation": "Gardner, W. G., and Martin, K. D. (1995). \"HRTF measurements of a KEMAR,\" J Acoust Soc Am 97, 3907-3908.",
+  "conversionCredit": "Converted by Piotr Majdak (piotr@majdak.com) and Michael Mihocic, Acoustics Research Institute, OeAW",
+  "nativeSampleRate": 44100,
+  "sharedLeadInRemovedSamples": 20,
+  "globalMagnitudeScale": 2.948295065780579,
+  "referenceBandHz": [
+    200,
+    1000
+  ],
+  "directionSelection": "nearest measured direction; no subject/direction averaging",
+  "coordinateConvention": "SOFA azimuth positive left, elevation up; receiver 0 left / receiver 1 right",
+  "elevationRangeDegrees": [
+    -40.0,
+    90.0
+  ],
+  "processing": "shared lead-in removal, one common scalar, polyphase Kaiser resampling with FIR transfer gain correction; ITDs preserved",
+  "resampler": "scipy.signal.resample_poly, Kaiser beta 8.6",
+  "referenceTarget": "diffuse-field referenced, minimum-phase common equalizer",
+  "commonEqualizer": {
+    "method": "solid-angle-weighted two-ear power mean; 1/6-octave smoothing; common minimum-phase inverse",
+    "lengthNativeSamples": 8224,
+    "sharedResamplingGuardNativeSamples": 32,
+    "maximumBoostDb": 36,
+    "maximumCutDb": 24,
+    "preparationOnly": true,
+    "relativeEarAndDirectionTransferPreserved": true,
+    "maxTargetErrorDb25to18k": 0.0005118383901312635,
+    "reference": "https://sound.media.mit.edu/resources/KEMAR/KEMAR-FAQ.txt Q14"
+  },
+  "lfCaution": "Below 100 Hz these historical measurements have limited SNR; equalization removes shared measurement roll-off but does not create new measured LF data"
+}

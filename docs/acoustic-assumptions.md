@@ -1,0 +1,11 @@
+# Assumed versus modeled versus measured
+
+**Assumed:** 18 m width, 28 m depth, 6 m structure height; floor y=0; 1.65 m ear height; front wall wood, left concrete, right brick, concrete floor; no reflective roof or rear wall. Mains are at ±5 m x, 3 m y, −10 m z. Four sub centers are x = −3, −1, 1, 3 m, y=.6 m, z=−10 m. Default source gain is 1 for mains, .5 per sub. Mains face +z. Optional rear fills are defined but disabled. Acoustic materials are representative low/mid/high coefficients, not laboratory measurements.
+
+**Modeled:** 343 m/s speed of sound; 1/r pressure with 1 m clamp; phase `exp(−j2πfτ)`; per-source polarity, processing delay and enable flag; directivity approximated by a cosine-squared-dependent cutoff (minimum 650 Hz); LR4 crossover and subsonic filter; first-order image sources at each boundary. Absorption reduces reflected pressure by square-root energy loss and reduces cutoff with crowd and material high-frequency absorption. Crowd also reduces main high-frequency cutoff. This approximates absorption, not individual body scattering or occlusion.
+
+Materials define three bands. The current graph uses low-band reflection amplitude and high-band cutoff; the mid-band coefficients are retained for future multiband interpolation, not advertised as a full measured material model. Relative phase derives from path delays and actual filter phase. There are no random resonances or sealed-room modal formulas. The open terrace still has coherent boundary reinforcement/interference through image paths.
+
+**Measured:** no physical venue, PA, headphone or crowd data is included. Offline renders measured the implemented digital graph, not a physical sound field. Relative response maps do not report SPL, dBA, calibrated coverage or real-world sound exposure.
+
+The infinite-plane reflection approximation has no occlusion/visibility check and overestimates edge reflections. Tail decay is a deterministic assumed statistical envelope, not a measured RT60. Low-frequency sub HRTF direction is collapsed after coherent summation. The analytical phase view is a mono pressure probe, not a binaural transfer to each eardrum. Physically accurate higher-order propagation, complex boundary impedance and geometry-dependent modal behavior remain future work.
