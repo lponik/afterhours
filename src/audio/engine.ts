@@ -398,7 +398,7 @@ export class AudioEngine {
         if (event.data.id !== this.analysisRevision) return;
         director.timeline = event.data.timeline;
         this.wave = event.data.timeline.wave;
-        this.analysisStatus = `Timeline ready · ${event.data.timeline.frames.filter((f, i, a) => i === 0 || f.dropId !== a[i - 1].dropId).length - 1} likely drops`;
+        this.analysisStatus = `Timeline ready · ${event.data.timeline.dropRegions?.length ?? 0} high-energy sections`;
         worker.terminate();
         this.analysisWorker = undefined;
       };

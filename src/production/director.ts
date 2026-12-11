@@ -1,3 +1,4 @@
+import { CueSequencer } from "./sequencer";
 import {
   clamp,
   silence,
@@ -15,6 +16,8 @@ import {
 } from "./presets";
 export interface ProductionState {
   music: MusicState;
+  dropTime?: number;
+  highEnergySection?: boolean;
   intensity: number;
   motion: number;
   pulse: number;
@@ -33,6 +36,7 @@ const drops: Pattern[] = [
   "symmetrical",
 ];
 export class ProductionDirector {
+  readonly sequencer = new CueSequencer();
   settings = { ...productionDefaults };
   timeline?: Timeline;
   source: "file" | "live" | "diagnostic" | "none" = "none";
@@ -66,6 +70,7 @@ export class ProductionDirector {
   triangles = 0;
   private clock = 0;
   reset(source: typeof this.source = "none") {
+    this.sequencer.reset();
     this.source = source;
     this.timeline = undefined;
     this.music = silence();
@@ -79,7 +84,11 @@ export class ProductionDirector {
     if (this.source !== "file" || !this.timeline) return;
     if (Math.abs(time - this.lastMedia) > 0.5 || time < this.lastMedia) {
       this.suppressDropId = timelineAt(this.timeline, time).dropId;
+      this.sequencer.suppressThrough(this.suppressDropId);
     }
+    this.state.highEnergySection =
+      this.timeline.dropRegions?.some((r) => time >= r.start && time < r.end) ??
+      false;
     this.lastMedia = time;
     const frame = timelineAt(this.timeline, time);
     this.music = playing
@@ -177,8 +186,28 @@ export class ProductionDirector {
       impact <= 0.08
     )
       this.state.pattern = family[this.cueIndex];
+    const cue = this.sequencer.update(
+      m,
+      this.elapsed,
+      this.danceBeat,
+      s.preset,
+      anticipation,
+      s.reducedFlash,
+      s.strobe,
+      dt,
+      this.source === "file" && this.timeline?.dropRegions
+        ? (this.timeline.dropRegions.find(
+            (r) => m.time >= r.start && m.time < r.end,
+          ) ?? null)
+        : undefined,
+    );
+    this.state.dropTime = cue.dropTime;
+    this.state.intensity = cue.brightness;
+    this.state.motion *= cue.speed;
+    this.state.pulse = cue.accent;
+    if (s.autoPatterns) this.state.pattern = cue.pattern;
     this.state.visual = s.autoVisuals
-      ? impact > 0.1
+      ? cue.section === "high-energy" && impact > 0.1
         ? (presets[s.preset].visual + sequence + 1) % 6
         : presets[s.preset].visual
       : s.visual;

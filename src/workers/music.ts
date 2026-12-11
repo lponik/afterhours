@@ -1,3 +1,5 @@
+import { inferDropRegions, withDropRegions } from "../production/drop-regions";
+import { indexStructure } from "../production/structure";
 import {
   SpectralExtractor,
   MusicalTracker,
@@ -34,6 +36,15 @@ self.onmessage = (
     const bin = Math.min(499, Math.floor((i / samples.length) * 500));
     wave[bin] = Math.max(wave[bin], Math.abs(samples[i]));
   }
-  const timeline: Timeline = { frames, duration, wave, sampleRate };
-  self.postMessage({ id, timeline });
+  const timeline: Timeline = {
+    frames,
+    duration,
+    wave,
+    sampleRate,
+    structure: indexStructure(frames),
+  };
+  self.postMessage({
+    id,
+    timeline: withDropRegions(timeline, inferDropRegions(timeline)),
+  });
 };

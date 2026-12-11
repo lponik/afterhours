@@ -18,7 +18,7 @@ export function dancePose(
   const seed = (Math.sin((index + 1) * 91.17) + 1) * 0.5,
     style = index % 5,
     delay = seed * 0.65;
-  const age = d.music.time - d.music.dropTime;
+  const age = d.music.time - (d.dropTime ?? d.music.dropTime);
   const reacting = age > delay && age < delay + 1.5 && d.impact > 0.03;
   const active = d.music.rms > 1e-6;
   const beat =

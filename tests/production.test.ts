@@ -166,11 +166,12 @@ describe("coordinated production", () => {
       rms: 0.1,
       energy: 0.8,
       section: "drop",
+      confidence: 0.9,
       dropTime: 20,
       dropId: 1,
     };
     for (let i = 0; i < 30; i++) d.update(0.016);
-    expect(d.state.pattern).toBe("crisscross");
+    expect(d.state.pattern).toBe(d.sequencer.state.pattern);
     expect(d.state.visual).not.toBe(0);
     const pose = { bob: 0, lean: 0, step: 0, arms: 0, nod: 0, state: "" };
     d.music.time = 20.8;

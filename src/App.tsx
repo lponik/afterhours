@@ -1,16 +1,17 @@
+import { withDropRegions } from "./production/drop-regions";
+import { DropMarkers } from "./components/DropMarkers";
+import { timelineAt } from "./production/drop-markers";
 import { useEffect, useRef, useState } from "react";
 import {
-  AudioLines,
   Maximize2,
   Pause,
   Play,
   RotateCcw,
-  Settings2,
+  Settings as SettingsIcon,
   Upload,
   Volume2,
   VolumeX,
   X,
-  Radio,
 } from "lucide-react";
 import { Venue } from "./scene/Venue";
 import { Analysis, FloorPlan } from "./components/Analysis";
@@ -24,6 +25,18 @@ const clock = (t: number) =>
   Number.isFinite(t)
     ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`
     : "0:00";
+const acousticHints: Partial<Record<keyof Settings, string>> = {
+  absorption: "How much sound surfaces absorb.",
+  reflections: "Strength of early sound reflections.",
+  reverb: "Amount of lingering room sound.",
+  sub: "Raises or lowers the subwoofer level.",
+  yaw: "Turns your listening direction.",
+  clubTrim: "Adjusts the club sound level.",
+  wet: "Blends original audio with club sound.",
+  input: "Level entering the audio engine.",
+  crossover: "Frequency split between mains and subs.",
+  drive: "Adds saturation in the V2 renderer.",
+};
 function Slider({
   name,
   param,
@@ -55,19 +68,28 @@ function Slider({
       <input
         type="range"
         aria-label={name}
+        aria-describedby={
+          acousticHints[param] ? `acoustic-${param}-help` : undefined
+        }
         value={value}
         min={min}
         max={max}
         step={step}
         onChange={(e) => set({ [param]: +e.target.value })}
       />
+      {acousticHints[param] && (
+        <small className="acoustic-help" id={`acoustic-${param}-help`}>
+          {acousticHints[param]}
+        </small>
+      )}
     </label>
   );
 }
 function App() {
   const { settings, position, quality, set, select, graphics, reset } =
     useStore();
-  const [panel, setPanel] = useState(false),
+  const [settingsOpen, setSettingsOpen] = useState(false),
+    [panel, setPanel] = useState(false),
     [analysis, setAnalysis] = useState(false),
     [guide, setGuide] = useState(false),
     [live, setLive] = useState(false),
@@ -78,7 +100,7 @@ function App() {
     [name, setName] = useState("Your next track starts here"),
     [playing, setPlaying] = useState(false),
     [tick, setTick] = useState(0),
-    [loop, setLoop] = useState(true),
+    [loop] = useState(false),
     [wave, setWave] = useState<number[]>([]),
     [acoustics, setAcoustics] = useState(false),
     [immersed, setImmersed] = useState(false),
@@ -90,6 +112,7 @@ function App() {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        setSettingsOpen(false);
         setImmersed(false);
         setRevealed(false);
       }
@@ -109,22 +132,8 @@ function App() {
     };
   }, []);
   const immersion = async () => {
-    if (immersed) {
-      nativeImmersion.current = false;
-      setImmersed(false);
-      if (document.fullscreenElement) await document.exitFullscreen();
-    } else {
-      setImmersed(true);
-      setRevealed(false);
-      if (document.documentElement.requestFullscreen) {
-        try {
-          await document.documentElement.requestFullscreen();
-          nativeImmersion.current = Boolean(document.fullscreenElement);
-        } catch {
-          nativeImmersion.current = false;
-        }
-      }
-    }
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
   };
   const diagnostic = useRef<AudioBufferSourceNode | null>(null),
     fileInput = useRef<HTMLInputElement>(null);
@@ -265,10 +274,7 @@ function App() {
     >
       <header className="toolbar chrome">
         <div className="brand">
-          <AudioLines size={25} />
-          <span>
-            AFTERHOURS<small>THE LISTENING ROOM / V2</small>
-          </span>
+          <span>after hours</span>
         </div>
         <label className="venue-select">
           <select aria-label="Venue">
@@ -276,38 +282,59 @@ function App() {
           </select>
         </label>
         <div className="toolbar-end">
-          <button onClick={() => setGuide(true)} aria-label="DAW / live input">
-            <Radio size={16} />
-            {live ? "Live input" : "Audio input"}
-          </button>
-          <button
-            className={panel ? "selected" : ""}
-            aria-label="Toggle production settings"
-            onClick={() => setPanel(!panel)}
-          >
-            <Settings2 size={16} />
-            Production
-          </button>
+          <div className="settings-menu-anchor">
+            <button
+              className="icon"
+              aria-label="Settings"
+              aria-expanded={settingsOpen}
+              onClick={() => setSettingsOpen(!settingsOpen)}
+            >
+              <SettingsIcon size={18} />
+            </button>
+            {settingsOpen && (
+              <div className="settings-menu" aria-label="Settings groups">
+                <button
+                  onClick={() => {
+                    setPanel(!panel);
+                    setAcoustics(false);
+                    setSettingsOpen(false);
+                  }}
+                >
+                  Production settings
+                </button>
+                <button
+                  onClick={() => {
+                    setAcoustics(!acoustics);
+                    setPanel(false);
+                    setSettingsOpen(false);
+                  }}
+                >
+                  Room settings
+                </button>
+                <button
+                  onClick={() => {
+                    setGuide(true);
+                    setSettingsOpen(false);
+                  }}
+                >
+                  Audio input
+                </button>
+              </div>
+            )}
+          </div>
           <button
             className="icon"
-            aria-label={
-              immersed ? "Exit immersion mode" : "Enter immersion mode"
-            }
+            aria-label={"Toggle fullscreen"}
             onClick={() => void run(immersion)}
           >
             <Maximize2 size={18} />
           </button>
         </div>
       </header>
-      <div className={`stage-grid ${panel ? "with-panel" : ""}`}>
+      <div className="stage-grid">
         <section className="nightclub" aria-label="Nightclub viewport">
           <Venue />
         </section>
-        {panel && (
-          <div className="chrome production-shell">
-            <ProductionPanel />
-          </div>
-        )}
       </div>
       <div className="position-bar chrome">
         <label>
@@ -324,149 +351,155 @@ function App() {
             ))}
           </select>
         </label>
-        <span className="position-description">{point.description}</span>
-        <div>
-          <button
-            onClick={() => setAcoustics(!acoustics)}
-            className={acoustics ? "selected" : ""}
-          >
-            Room settings
-          </button>
-          <button onClick={() => void run(immersion)}>Immerse</button>
-        </div>
       </div>
+      {panel && (
+        <section
+          className="chrome production-bottom"
+          aria-label="Production preferences"
+        >
+          <ProductionPanel />
+        </section>
+      )}
       {acoustics && (
         <section
           className="acoustic-panel chrome"
           aria-label="Acoustic settings"
         >
-          <div>
-            <h3>Monitoring</h3>
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={settings.match}
-                onChange={(e) => set({ match: e.target.checked })}
-              />
-              Reference-noise matched dry bypass
-            </label>
-            <details>
-              <summary>Acoustic preferences</summary>
-
-              <Slider name="Surface absorption" param="absorption" unit="%" />
-              <Slider name="Early reflections" param="reflections" unit="%" />
-              <Slider
-                name="Late reverberation"
-                param="reverb"
-                max={0.5}
-                unit="%"
-              />
-            </details>
-          </div>
-          <div>
-            <Slider
-              name="Subwoofer trim"
-              param="sub"
-              min={-12}
-              max={9}
-              step={0.5}
-              unit=" dB"
-            />
-            <Slider
-              name="Head orientation"
-              param="yaw"
-              min={-180}
-              max={180}
-              step={1}
-              unit="°"
-            />
-            <Slider
-              name="Club gain compensation"
-              param="clubTrim"
-              min={0}
-              max={3}
-              step={0.1}
-              unit=" dB"
-            />
-            <Slider name="Club balance" param="wet" unit="%" />
-          </div>
-          <div>
-            <button aria-label="Reset venue" onClick={reset}>
-              <RotateCcw size={14} />
-              Reset room
-            </button>
-            <details>
-              <summary>Advanced diagnostics</summary>
-              <label className="field">
-                Audio renderer
-                <select
-                  aria-label="Audio renderer"
-                  value={settings.engineVersion}
-                  onChange={(e) =>
-                    set({
-                      engineVersion: e.target
-                        .value as Settings["engineVersion"],
-                    })
-                  }
-                >
-                  <option value="v3">V3 · measured-HRTF BRIR</option>
-                  <option value="v2">V2 legacy · unmatched reference</option>
-                </select>
+          <div className="acoustic-settings-content">
+            <div>
+              <h3>Monitoring</h3>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={settings.match}
+                  onChange={(e) => set({ match: e.target.checked })}
+                />
+                Reference-noise matched dry bypass
               </label>
-              <label className="field">
-                Isolate acoustic component
-                <select
-                  aria-label="Acoustic component"
-                  value={settings.isolation}
-                  onChange={(e) =>
-                    set({ isolation: e.target.value as Settings["isolation"] })
-                  }
-                >
-                  {["full", "direct", "early", "late", "mains", "subs"].map(
-                    (v) => (
-                      <option key={v}>{v}</option>
-                    ),
-                  )}
-                </select>
-              </label>
-              <p className="fine">
-                {engine.acousticStatus}
-                <br />
-                Prepared cache{" "}
-                {((engine.brir?.cacheBytes || 0) / 1048576).toFixed(1)} MiB ·
-                response preparation {engine.brir?.generationMs.toFixed(0) || 0}{" "}
-                ms. V2 reference retains its original gain; use offline
-                noise-matched comparisons.
-              </p>
+              <details>
+                <summary>Acoustic preferences</summary>
+                <p className="acoustic-help">
+                  Shape the room sound and listening perspective.
+                </p>
 
-              <Slider
-                name="Input gain"
-                param="input"
-                min={-36}
-                max={12}
-                step={1}
-                unit=" dB"
-              />
-              <Slider
-                name="Crossover"
-                param="crossover"
-                min={60}
-                max={140}
-                step={1}
-                unit=" Hz"
-              />
-              <Slider name="PA drive · V2 only" param="drive" unit="%" />
-              <button
-                aria-label="Toggle developer diagnostics"
-                onClick={() => setAnalysis(!analysis)}
-              >
-                Acoustic analysis
+                <Slider name="Surface absorption" param="absorption" unit="%" />
+                <Slider name="Early reflections" param="reflections" unit="%" />
+                <Slider
+                  name="Late reverberation"
+                  param="reverb"
+                  max={0.5}
+                  unit="%"
+                />
+                <Slider
+                  name="Subwoofer trim"
+                  param="sub"
+                  min={-12}
+                  max={9}
+                  step={0.5}
+                  unit=" dB"
+                />
+                <Slider
+                  name="Head orientation"
+                  param="yaw"
+                  min={-180}
+                  max={180}
+                  step={1}
+                  unit="°"
+                />
+                <Slider
+                  name="Club gain compensation"
+                  param="clubTrim"
+                  min={0}
+                  max={3}
+                  step={0.1}
+                  unit=" dB"
+                />
+                <Slider name="Club balance" param="wet" unit="%" />
+              </details>
+            </div>
+            <div>
+              <button aria-label="Reset venue" onClick={reset}>
+                <RotateCcw size={14} />
+                Reset room
               </button>
-              <button onClick={() => void run(demo)}>Diagnostic groove</button>
-              <a href="/v3-validation.html" target="_blank" rel="noreferrer">
-                Offline DSP tests
-              </a>
-            </details>
+              <details>
+                <summary>Advanced diagnostics</summary>
+                <label className="field">
+                  Audio renderer
+                  <select
+                    aria-label="Audio renderer"
+                    value={settings.engineVersion}
+                    onChange={(e) =>
+                      set({
+                        engineVersion: e.target
+                          .value as Settings["engineVersion"],
+                      })
+                    }
+                  >
+                    <option value="v3">V3 · measured-HRTF BRIR</option>
+                    <option value="v2">V2 legacy · unmatched reference</option>
+                  </select>
+                </label>
+                <label className="field">
+                  Isolate acoustic component
+                  <select
+                    aria-label="Acoustic component"
+                    value={settings.isolation}
+                    onChange={(e) =>
+                      set({
+                        isolation: e.target.value as Settings["isolation"],
+                      })
+                    }
+                  >
+                    {["full", "direct", "early", "late", "mains", "subs"].map(
+                      (v) => (
+                        <option key={v}>{v}</option>
+                      ),
+                    )}
+                  </select>
+                </label>
+                <p className="fine">
+                  {engine.acousticStatus}
+                  <br />
+                  Prepared cache{" "}
+                  {((engine.brir?.cacheBytes || 0) / 1048576).toFixed(1)} MiB ·
+                  response preparation{" "}
+                  {engine.brir?.generationMs.toFixed(0) || 0} ms. V2 reference
+                  retains its original gain; use offline noise-matched
+                  comparisons.
+                </p>
+
+                <Slider
+                  name="Input gain"
+                  param="input"
+                  min={-36}
+                  max={12}
+                  step={1}
+                  unit=" dB"
+                />
+                <Slider
+                  name="Crossover"
+                  param="crossover"
+                  min={60}
+                  max={140}
+                  step={1}
+                  unit=" Hz"
+                />
+                <Slider name="PA drive · V2 only" param="drive" unit="%" />
+                <button
+                  aria-label="Toggle developer diagnostics"
+                  onClick={() => setAnalysis(!analysis)}
+                >
+                  Acoustic analysis
+                </button>
+                <button onClick={() => void run(demo)}>
+                  Diagnostic groove
+                </button>
+                <a href="/v3-validation.html" target="_blank" rel="noreferrer">
+                  Offline DSP tests
+                </a>
+              </details>
+            </div>
           </div>
         </section>
       )}
@@ -495,13 +528,6 @@ function App() {
                 ? "Choose a track. Enter the room."
                 : name}
             </strong>
-            <span>
-              {live
-                ? status
-                : engine.analysisStatus === "No track analysis"
-                  ? "Local audio · headphones recommended"
-                  : engine.analysisStatus}
-            </span>
           </div>
         </div>
         <button
@@ -513,6 +539,21 @@ function App() {
           {playing ? <Pause size={18} /> : <Play size={18} />}
         </button>
         <div className="waveform">
+          {!live && director.timeline && (
+            <DropMarkers
+              timeline={director.timeline}
+              onChange={(times) => {
+                const timeline = withDropRegions(director.timeline!, times);
+                director.timeline = timeline;
+                director.sequencer.reset();
+                director.sequencer.suppressThrough(
+                  timelineAt(timeline, engine.media?.currentTime || 0).dropId,
+                );
+                engine.analysisStatus = `Timeline ready · ${times.length} high-energy sections · edited`;
+                setTick((t) => t + 1);
+              }}
+            />
+          )}
           <svg
             viewBox="0 0 500 36"
             preserveAspectRatio="none"
@@ -551,16 +592,6 @@ function App() {
             {clock(current)} / {clock(duration)}
           </span>
         </div>
-        <button
-          className={loop ? "selected" : ""}
-          aria-label="Toggle loop"
-          onClick={() => {
-            setLoop(!loop);
-            if (engine.media) engine.media.loop = !loop;
-          }}
-        >
-          Loop
-        </button>
         <div className="ab">
           <button
             className={settings.dry ? "selected" : ""}

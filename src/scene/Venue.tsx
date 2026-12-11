@@ -51,7 +51,12 @@ function Conductor() {
       frames.current = 0;
     }
     if (scene.fog instanceof THREE.FogExp2)
-      scene.fog.density = 0.012 + settings.haze * 0.022;
+      scene.fog.density = Math.min(
+        0.027,
+        0.016 +
+          settings.haze * 0.018 +
+          Math.sin(director.elapsed * 0.09) * 0.0012,
+      );
   }, -2);
   return null;
 }

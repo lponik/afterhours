@@ -44,7 +44,7 @@ export function LaserRig() {
     scratch.motionTime += Math.min(dt, 0.1) * d.motion;
     const maxFixtures = quality === "low" ? 4 : quality === "medium" ? 6 : 8;
     const fixtures = p.fixtureGroups === "all" ? maxFixtures : 4;
-    const density = p.density * (d.music.section === "breakdown" ? 0.45 : 1);
+    const density = p.density * director.sequencer.state.density;
     const beams = Math.max(
       3,
       Math.round(
@@ -85,9 +85,9 @@ export function LaserRig() {
             (1 - Math.exp(-dt * (2 + scratch.fade * 6)));
       }
       scratch.to.set(
-        scratch.previous[k],
-        Math.max(2.9, scratch.previous[k + 1]),
-        scratch.previous[k + 2],
+        THREE.MathUtils.clamp(scratch.previous[k], -8.9, 8.9),
+        THREE.MathUtils.clamp(scratch.previous[k + 1], 2.9, 5.9),
+        THREE.MathUtils.clamp(scratch.previous[k + 2], -13.9, 13.9),
       );
       scratch.dir.subVectors(scratch.to, scratch.from);
       const len = scratch.dir.length();
@@ -100,7 +100,10 @@ export function LaserRig() {
       );
       const pulse = p.reducedFlash ? 1 : 0.85 + d.pulse * 0.15;
       const intensity =
-        p.intensity * (0.25 + d.intensity * 0.55 + d.impact * 0.25) * pulse;
+        p.intensity *
+        d.intensity *
+        director.sequencer.state.fixtures[actual] *
+        pulse;
       scratch.color.set(
         d.colors[
           (actual + Math.floor(d.music.beat / 8)) % 3 < 0
@@ -216,7 +219,10 @@ export function Screens() {
     u.time.value += dt * (0.3 + d.motion * (1 + d.anticipation));
     u.energy.value = d.intensity * s.screenSensitivity;
     u.pulse.value = d.pulse * (s.reducedFlash ? 0.12 : 0.5);
-    u.impact.value = d.impact * s.screenDrop;
+    u.impact.value =
+      d.impact *
+      s.screenDrop *
+      (director.sequencer.state.section === "high-energy" ? 1 : 0.1);
     if (u.mode.value !== d.visual) {
       u.previousMode.value = u.mode.value;
       u.mode.value = d.visual;
@@ -228,7 +234,7 @@ export function Screens() {
     );
     u.complexity.value = s.complexity;
     u.brightness.value = s.screens
-      ? s.screenBrightness * (s.preset === "Warehouse Techno" ? 0.4 : 1)
+      ? s.screenBrightness * Math.min(1, 0.1 + d.intensity * 1.1)
       : 0;
     u.primary.value.lerp(colorA.set(d.colors[0]), Math.min(1, dt * 2));
     u.secondary.value.lerp(colorB.set(d.colors[1]), Math.min(1, dt * 2));
@@ -334,17 +340,18 @@ export function MovingLights() {
       light.color.lerp(scratch.color.set(d.colors[i % 3]), Math.min(1, dt * 2));
       light.intensity =
         90 * intensity * (0.7 + (s.reducedFlash ? 0 : d.pulse * 0.2)) +
-        d.impact * 6;
+        d.impact *
+          (director.sequencer.state.section === "high-energy" ? 6 : 0.4);
     });
     blinders.current.forEach((mesh, i) => {
       if (!mesh) return;
       const mat = mesh.material as THREE.MeshBasicMaterial;
-      const allowed = s.strobe && !s.reducedFlash && d.impact > 0.1;
+      const allowed = s.strobe && !s.reducedFlash && i % 2 === Math.floor(director.danceBeat / 2) % 2;
       mat.color
-        .set(d.colors[i % 3])
+        .set("#e7eef4")
         .multiplyScalar(
-          (0.04 + d.impact * 0.5) *
-            (allowed ? (Math.sin(director.elapsed * 20 + i) > 0 ? 1 : 0.1) : 1),
+          (0.2 + d.intensity * 0.4) *
+            (allowed ? director.sequencer.state.accent : 0),
         );
     });
   });
@@ -422,49 +429,64 @@ export function MovingLights() {
     </>
   );
 }
+const cannonPositions = [-5, -2, 2, 5] as const;
 export function DropEffects() {
   const quality = useStore((s) => s.quality);
   const ref = useRef<THREE.InstancedMesh>(null);
   const object = useMemo(() => new THREE.Object3D(), []);
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { age: { value: 100 } },
+        vertexShader: `varying vec2 vUv; varying float vFade; uniform float age;
+ void main(){vUv=uv;vec4 center=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.);float size=length(instanceMatrix[0].xyz);center.xy+=position.xy*size;gl_Position=projectionMatrix*center;vFade=max(0.,1.-age/5.5);}`,
+        fragmentShader: `varying vec2 vUv;varying float vFade;void main(){float r=length(vUv-.5)*2.;float a=exp(-r*r*3.)*smoothstep(1.,.65,r)*vFade*.30;gl_FragColor=vec4(.91,.96,1.,a);}`,
+      }),
+    [],
+  );
+  useEffect(() => () => material.dispose(), [material]);
   useFrame(() => {
     if (!ref.current) return;
-    const d = director.state,
-      s = director.settings;
-    const count = quality === "low" ? 0 : 48;
-    ref.current.count = s.effects ? count : 0;
-    for (let i = 0; i < count; i++) {
-      const age = Math.max(0, d.music.time - d.music.dropTime),
-        seed = Math.sin(i * 9.17) * 0.5 + 0.5;
+    const age = director.elapsed - director.sequencer.state.cannonTime;
+    const count = quality === "low" ? 32 : quality === "medium" ? 64 : 96;
+    ref.current.count =
+      director.settings.effects && age >= 0 && age < 5.5 ? count : 0;
+    material.uniforms.age.value = age;
+    for (let i = 0; i < ref.current.count; i++) {
+      const seed = (Math.sin(i * 91.7) * 43758.5) % 1,
+        delay =
+          ((i % 24) / 24) * 0.55 +
+          (director.sequencer.state.cannonMode === 2 ? (i % 4) * 0.22 : 0),
+        t = Math.max(0, age - delay);
+      const emitter = i % 4,
+        x = cannonPositions[emitter];
       object.position.set(
-        (i % 2 ? 1 : -1) * 4.5 + Math.sin(i * 3.7) * age * 0.2,
-        0.35 + ((i / 2) % 12) * 0.2 + age * 1.5,
-        -10 + Math.cos(i * 7.2) * age * 0.2,
+        x + Math.sin(i * 2.17 + t * 2.2) * t * 0.27,
+        Math.min(5.4, 0.4 + t * 3.6),
+        -10 + Math.cos(i * 3.71 + t) * t * 0.25,
       );
-      const size = d.impact * (0.12 + seed * 0.22) * Math.min(1, age * 4);
-      object.scale.setScalar(size);
+      object.scale.setScalar(
+        age < delay ||
+          (director.sequencer.state.cannonMode === 1 &&
+            emitter % 2 !== director.sequencer.state.cannonGroup)
+          ? 0
+          : (0.36 + t * 1.05) * (1 + Math.abs(seed) * 0.3),
+      );
       object.updateMatrix();
       ref.current.setMatrixAt(i, object.matrix);
     }
     ref.current.instanceMatrix.needsUpdate = true;
-    const mat = ref.current.material as THREE.MeshBasicMaterial;
-    mat.opacity =
-      d.impact *
-      (s.reducedFlash ? 0.08 : 0.16) *
-      (d.sequence % 2 === 0 ? 1 : 0);
   });
   return (
     <instancedMesh
       ref={ref}
-      args={[undefined, undefined, 48]}
+      args={[undefined, undefined, 96]}
+      material={material}
       frustumCulled={false}
     >
-      <icosahedronGeometry args={[1, 1]} />
-      <meshBasicMaterial
-        color="#beded2"
-        transparent
-        opacity={0}
-        depthWrite={false}
-      />
+      <planeGeometry args={[1, 1]} />
     </instancedMesh>
   );
 }

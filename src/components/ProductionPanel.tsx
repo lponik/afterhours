@@ -34,6 +34,14 @@ export function ProductionPanel() {
         />
         Reduced flashing
       </label>
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={p.strobe}
+          onChange={(e) => produce({ strobe: e.target.checked })}
+        />
+        Enable rhythmic accents
+      </label>
     </aside>
   );
 }

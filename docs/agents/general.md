@@ -50,3 +50,7 @@ Use focused deterministic tests for DSP, cue state and continuity changes; build
 Recent work had 47 passing unit tests; treat this as history, not a replacement for running the current suite. Existing reports may mention preserved hashes or older counts that intentionally change during subsequent work. Do not edit historical snapshots to make regressions pass.
 
 Keep dependencies, `.venv`, build outputs, test artifacts and scratch work out of source control according to `.gitignore`. Put temporary investigation in `work/`. Do not accidentally initialize/commit a parent or home-directory repository when working with Git.
+
+Current compact toolbar: brand is only “after hours”; one Settings cog groups Production settings, Room settings and Audio input. The separate fullscreen action uses native fullscreen without immersion/autohide mode. The old Loop and Immerse buttons and song subtitle are removed. Local tracks default to non-looping playback. Listening position is centered and the waveform has more vertical/horizontal editing space. Keep old e2e selectors aligned with these grouped entry points when extending UI tests.
+
+Room and Production preferences now open below the venue with centered 860px content containers. Production is no longer a stage-grid side column; keep the venue mounted/full-width when toggling settings. Both panels scroll within bounded heights and collapse to a centered single-column form on small screens. Audio input keeps its existing modal.

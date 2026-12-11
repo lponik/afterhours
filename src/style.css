@@ -1332,3 +1332,53 @@ footer i {
 .acoustic-panel .field select {
   max-width: 100%;
 }
+
+/* A separate hit area above the seek overlay keeps markers independently editable. */
+.app-v2 .waveform:has(.drop-marker-rail) { height: 69px; padding-top:20px; }
+.app-v2 .waveform:has(.drop-marker-rail) > input { top:22px; }
+.drop-marker-rail { position:absolute; top:0; left:0; right:0; height:20px; z-index:3; }
+.drop-marker { position:absolute; top:2px; width:18px; height:18px; transform:translateX(-50%); }
+.drop-marker-point { border:0; padding:0; width:18px; height:18px; background:transparent; color:#c8e9b5; font-size:12px; cursor:ew-resize; touch-action:none; }
+.drop-marker-remove { position:absolute; right:-9px; top:-7px; width:16px; height:16px; padding:0; border:1px solid #788b77; border-radius:50%; background:#19231e; color:#fff; font-size:13px; line-height:12px; opacity:0; pointer-events:none; }
+.drop-marker:hover .drop-marker-remove,.drop-marker:focus-within .drop-marker-remove { opacity:1; pointer-events:auto; }
+@media (hover:none) { .drop-marker-remove { opacity:1;pointer-events:auto; } }
+.drop-region { position:absolute; top:2px; height:18px; border:1px solid #9ebc8b; background:#4b644b; border-radius:3px; min-width:3px; }
+.drop-region-body { position:absolute;inset:0 5px;border:0;background:transparent;color:#e0efd5;padding:0;font-size:9px;overflow:hidden;white-space:nowrap;cursor:grab;touch-action:none; }
+.drop-region-edge { position:absolute;top:0;bottom:0;width:6px;padding:0;border:0;background:#bdd8aa;cursor:ew-resize;touch-action:none;z-index:1; }
+.drop-region-edge.start {left:0}.drop-region-edge.end {right:0}
+.drop-region:hover .drop-marker-remove,.drop-region:focus-within .drop-marker-remove {opacity:1;pointer-events:auto;z-index:2}
+
+/* Compact grouped controls and a larger editing lane. */
+.toolbar-end {position:relative}
+.settings-menu-anchor {position:relative}
+.settings-menu {position:absolute;right:0;top:calc(100% + 10px);width:200px;padding:8px;display:grid;gap:5px;background:#182120;border:1px solid #394744;border-radius:8px;z-index:100;box-shadow:0 12px 35px #0008}
+.settings-menu button {text-align:left;width:100%}
+.app-v2 .brand {min-width:0;letter-spacing:.12em;text-transform:none;font-size:15px}
+.app-v2 .position-bar {justify-content:center;text-align:center}
+.app-v2 .position-bar>label {justify-content:center;display:flex;align-items:center;gap:16px}
+.app-v2 .transport {min-height:100px;height:100px;gap:12px;padding:10px 20px}
+.app-v2 .source {width:180px;min-width:100px;flex-shrink:1}
+.app-v2 .source strong {max-width:135px}
+.app-v2 .waveform {height:65px;flex:1 1 400px;min-width:120px}
+.app-v2 .waveform svg {height:46px}
+.app-v2 .waveform input {height:46px;width:100%}
+.app-v2 .waveform:has(.drop-marker-rail) {height:83px;padding-top:20px}
+.drop-region {background:rgb(103 160 91 / 25%);border-color:rgb(158 188 139 / 25%)}
+.drop-region-edge {width:2px;background:rgb(189 216 170 / 25%)}
+.drop-region-edge::after {content:"";position:absolute;top:0;bottom:0;left:-5px;right:-5px}
+.drop-region-body {inset:0 2px}
+@media(max-width:760px){.app-v2 .transport {height:auto;min-height:100px;flex-wrap:wrap}.app-v2 .waveform {order:5;flex-basis:100%;width:100%}.app-v2 .source {flex:1}.app-v2 .position-bar>label{gap:8px}}
+.app-v2 .brand>span {font-size:15px;letter-spacing:.08em;line-height:1.2}
+.acoustic-help {display:block;margin:4px 0 10px;color:#91a49a;font-size:11px;line-height:1.4;font-weight:400}
+.acoustic-panel details>.slider {margin-top:12px}
+
+/* Both preference groups sit below the venue, centered within a bounded form. */
+.app-v2 .acoustic-panel {display:block;flex:0 1 auto;padding:22px 24px;max-height:min(42svh,360px);overflow-y:auto}
+.acoustic-settings-content {width:min(100%,860px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.55fr);gap:36px;align-items:start}
+.acoustic-settings-content>div {min-width:0}
+.app-v2 .production-bottom {flex:0 0 auto;width:100%;max-height:32svh;overflow-y:auto;border-top:1px solid #354140;background:#151e20;padding:20px 24px}
+.app-v2 .production-bottom .production-panel {position:static;width:min(100%,860px);height:auto;min-height:0;max-height:none;margin-inline:auto;display:grid;grid-template-columns:minmax(200px,1fr) auto auto;align-items:center;gap:18px 28px;padding:0;border:0;background:transparent;overflow:visible}
+.production-bottom .panel-heading {grid-column:1/-1;margin:0}
+.production-bottom .field,.production-bottom .check {margin:0}
+.production-bottom .field select {width:100%}
+@media(max-width:760px){.acoustic-settings-content{grid-template-columns:minmax(0,1fr);gap:20px;width:min(100%,520px)}.app-v2 .production-bottom .production-panel{grid-template-columns:minmax(0,1fr);width:min(100%,520px);gap:14px}.app-v2 .production-bottom{flex:0 1 auto;max-height:35svh}.app-v2 .acoustic-panel{padding:18px 20px}}

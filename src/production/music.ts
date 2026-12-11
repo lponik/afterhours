@@ -372,6 +372,8 @@ export class MusicalTracker {
   }
 }
 export interface Timeline {
+  dropRegions?: import("./drop-regions").DropRegion[];
+  structure?: import("./structure").StructureEvents;
   frames: MusicState[];
   duration: number;
   wave: number[];
